@@ -38,7 +38,7 @@ A portrait-mounted phone showing a landscape layout, one page per room. Everythi
 
 Give your agent this repo and say what you want, for example:
 
-> Read https://github.com/<owner>/old-ios-dashboards and follow AGENTS.md.
+> Read https://github.com/bkmch3n/old-ios-dashboards and follow AGENTS.md.
 > I have an iPad 2 on the kitchen wall, landscape. I want a clock, the weather,
 > today's calendar and two Home Assistant light switches.
 
