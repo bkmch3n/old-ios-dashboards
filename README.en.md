@@ -8,7 +8,7 @@ Old devices can't run most modern web pages, so this repo is a set of notes for 
 
 ## Showcase
 
-An iPhone 6 Plus and an iPad 2, both in use every day. (The screenshots use made-up data.)
+An iPhone 6 Plus and an iPad 2, both in use every day.
 
 ### iPhone 6 Plus: home controls
 
@@ -28,7 +28,7 @@ Weather, a clock, how busy the gym is, the work roster and upcoming events, all 
 
 Give this repo to your AI agent and tell it what you want, for example:
 
-> Read https://github.com/bkmch3n/old-ios-dashboards and follow AGENTS.md.
+> Read <https://github.com/bkmch3n/old-ios-dashboards> and follow AGENTS.md.
 > I have an iPad 2 on the kitchen wall. I want a clock, the weather, today's calendar and two light switches.
 
 The agent asks for your device model and iOS version, builds the dashboard, and then shows you how to run it and set the device up as a dedicated display.

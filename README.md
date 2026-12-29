@@ -8,7 +8,7 @@
 
 ## 實際成品
 
-一台 iPhone 6 Plus、一台 iPad 2，每天都在用。（截圖裡的資料是假的）
+一台 iPhone 6 Plus、一台 iPad 2，每天都在用。
 
 ### iPhone 6 Plus：控制家裡的設備
 
@@ -28,7 +28,7 @@
 
 把這個 repo 丟給你的 AI agent，再講你想要什麼，例如：
 
-> 讀一下 https://github.com/bkmch3n/old-ios-dashboards，照 AGENTS.md 做。
+> 讀一下 <https://github.com/bkmch3n/old-ios-dashboards>，照 AGENTS.md 做。
 > 我有一台 iPad 2 掛在廚房牆上，想放時鐘、天氣、今天的行程，還有兩個燈的開關。
 
 agent 會先問你機型和 iOS 版本，再幫你做好儀表板，最後告訴你怎麼架起來、怎麼把機器設定成專用的顯示器。
