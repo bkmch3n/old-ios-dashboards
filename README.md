@@ -32,7 +32,7 @@ A portrait-mounted phone showing a landscape layout, one page per room. Everythi
 - Weather, a large clock, a gym occupancy counter, a shift roster and the next ten calendar events
 - The server parses calendar feeds and expands recurring events, so the iPad gets small JSON
 - Emoji the old iPad can't draw are swapped out on the server
-- A fixed 768 × 1024 canvas, ES5, and dims itself to follow two bathroom lights
+- A fixed 768 × 1024 canvas, ES5, and dims itself to follow two room lights
 
 ## How to use it
 
