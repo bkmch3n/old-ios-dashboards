@@ -27,7 +27,7 @@ Point releases checked in December 2026. Apple still occasionally ships security
 | iPad Air (1st), iPad mini 2, mini 3 | 12.5.8 | 12.1 | ES2017, no `?.`, no flex `gap` |
 | iPad Air 2, iPad mini 4 | 15.8.8 | 15 | Close to modern |
 | iPad (5th), iPad Pro 9.7", Pro 12.9" (1st) | 16.7.15 | 16 | Modern |
-| iPad (6th), iPad Pro 10.5", Pro 12.9" (2nd) | 17.x | 17 | Modern |
+| iPad (6th), iPad Pro 10.5", Pro 12.9" (2nd) | 17.7.11 | 17 | Modern |
 
 ## iPod touch
 

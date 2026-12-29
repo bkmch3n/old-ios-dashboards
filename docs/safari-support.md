@@ -1,6 +1,6 @@
 # What each iOS Safari supports
 
-Each table gives the **first iOS version** with working support. Anything below that version doesn't have the feature. If a feature matters, check it on [caniuse.com](https://caniuse.com) and on the device itself (see [testing.md](testing.md#feature-check-page)). Where a row says "partial" or "buggy", assume it doesn't work and use the fallback.
+Each table gives the **first iOS version** with working support, checked against MDN's browser-compat-data (v8.1.14, December 2026) except the emoji and TLS notes. Anything below that version doesn't have the feature. If a feature matters, check it on [caniuse.com](https://caniuse.com) and on the device itself (see [testing.md](testing.md#feature-check-page)). Where a row says "partial" or "buggy", assume it doesn't work and use the fallback.
 
 The safe baselines:
 
@@ -20,17 +20,17 @@ Many builders choose ES5 for everything up to iOS 12, so one style of code runs 
 | `Promise` | 8 | callbacks |
 | `Function.prototype.bind` | 6 | — |
 | Template literals | 9 | string `+` |
-| `let` / `const` (correct block scoping), arrow functions, classes, default parameters, destructuring, spread | 10 | `var`, `function` |
+| The full ES2015 core: `let`, arrow functions, default parameters (classes from 9, destructuring and spread from 8, `const` from 5 but with old scoping) | 10 | `var`, `function` |
 | `fetch` | 10.3 | `XMLHttpRequest` |
 | `async` / `await` | 10.3 | callbacks |
-| `<script type="module">` | 11 (10.3 runs both `module` and `nomodule`) | a single plain script |
+| `<script type="module">` | 10.3, but 10.3 also runs `nomodule` scripts; clean from 11 | a single plain script |
 | `Object.entries` / `Object.values`, `String.prototype.padStart` | 10.3 | write small helpers |
 | `Array.prototype.includes` | 9 | `indexOf(x) !== -1` |
 | Object spread `{...a}` | 11.3 | copy the keys in a loop |
 | `Array.prototype.flat` / `flatMap` | 12 | loops |
 | Optional chaining `?.`, nullish `??` | 13.4 | `a && a.b`, an explicit null check |
 | `Intl.DateTimeFormat` | 10 | format dates by hand |
-| `AbortController` | 12.1 (iOS 12.2) | `xhr.abort()` |
+| `AbortController` | 12.2 (partial on 11.3) | `xhr.abort()` |
 | `URLSearchParams` | 10.3 | parse by hand |
 | `String.prototype.replaceAll` | 13.4 | `split(a).join(b)` |
 
@@ -48,16 +48,16 @@ Many builders choose ES5 for everything up to iOS 12, so one style of code runs 
 | CSS Grid | 10.3 | flexbox |
 | CSS custom properties (`var(--x)`) | 9.3 | literal values |
 | `calc()` | 7 (`-webkit-calc` on 6) | — |
-| `vw` / `vh` | 6, buggy on 7 | `100%` heights on `html, body`; see [patterns.md](patterns.md#layout) |
-| `position: sticky` | `-webkit-sticky` 6.1, unprefixed 13 | — |
+| `vw` / `vh` | 6 (`100vh` can be taller than the visible area in Safari with toolbars) | `100%` heights on `html, body`; see [patterns.md](patterns.md#layout) |
+| `position: sticky` | `-webkit-sticky` 7, unprefixed 13 | — |
 | `object-fit` | 10 | background-image with `background-size: cover` |
-| `-webkit-backdrop-filter` (blur) | 9 | translucent background; it's expensive on old GPUs |
-| `env(safe-area-inset-*)` | 11.2 | only needed on notched devices |
+| `-webkit-backdrop-filter` (blur) | 9 (unprefixed 18) | translucent background; it's expensive on old GPUs |
+| `env(safe-area-inset-*)` | 11.3 (`constant()` on 11.0–11.2) | only needed on notched devices |
 | `prefers-color-scheme` | 13 | just design for dark |
-| `:is()`, `:where()` | 14 | write out the selectors |
+| `:is()`, `:where()` | 14 (`:matches()` from 9) | write out the selectors |
 | `:focus-visible` | 15.4 | — |
 | `aspect-ratio` | 15 | padding-top percentage trick |
-| `touch-action: manipulation` | 13 | `width=device-width` viewport (removes the tap delay on 9.3+) |
+| `touch-action: manipulation` | 9.3 | `width=device-width` viewport (also removes the tap delay on 9.3+) |
 | `inset: 0` | 14.5 | `top/right/bottom/left: 0` |
 | WOFF2 fonts | 10 | system font: `-apple-system, "Helvetica Neue", sans-serif` |
 | SVG, inline and as `<img>` | all | prefer inline SVG icons to icon fonts |
@@ -69,13 +69,13 @@ Many builders choose ES5 for everything up to iOS 12, so one style of code runs 
 | Screen brightness | Never available to web pages | Black overlay ([patterns.md](patterns.md#screen-dimming)) |
 | Keep the screen awake (Wake Lock) | iOS 16.4+, Home Screen apps from 18.4 | Auto-Lock "Never" plus Guided Access ([kiosk-setup.md](kiosk-setup.md)) |
 | Vibration / haptics | Never in Safari | Visual press feedback |
-| Fullscreen API on iPhone | Not supported | Add to Home Screen as a web app |
+| Fullscreen API | Not on iPhone; iPad partial (prefixed from 12) | Add to Home Screen as a web app |
 | Service workers / offline | 11.3 | not needed for a LAN dashboard |
-| WebSocket | 6 | long-polling or plain polling also work |
+| WebSocket | all (current protocol from 6) | long-polling or plain polling also work |
 | `EventSource` (server-sent events) | 5 | polling |
 | `localStorage` | all, but throws in Private Browsing on iOS 10 and older | wrap in `try/catch` |
 | Notifications / web push | 16.4+, Home Screen apps only | — |
-| `visibilitychange` | 7 | `pageshow` / `focus` |
+| `visibilitychange` | 7, unreliable before 14.5 | also listen for `pageshow` / `focus` |
 
 ## Emoji and text
 
